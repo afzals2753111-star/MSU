@@ -1,0 +1,35 @@
+# Save this file in your GitHub repo at:  .github/workflows/check.yml
+name: MSU BA English check
+
+on:
+  schedule:
+    # 02:30, 08:30, 14:30 UTC = 08:00, 14:00, 20:00 India time
+    - cron: "30 2,8,14 * * *"
+  workflow_dispatch:   # lets you press "Run workflow" manually to test
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python msu_checker.py
+      - name: Save results
+        run: |
+          git config user.name "checker-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state.json history.json report.html
+          git commit -m "update" || echo "nothing to save"
+          git push
+      - name: Alert me (opens an issue, GitHub notifies your phone)
+        if: hashFiles('alert.txt') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh issue create --title "MSU exam update found" --body-file alert.txt
