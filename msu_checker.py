@@ -33,11 +33,16 @@ from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
 # ----------------------------- SETTINGS ------------------------------------
-PAGES = ["https://www.msuniv.ac.in/msuniv_exam_schedule.php"]
+PAGES = [
+    "https://www.msuniv.ac.in/msuniv_exam_schedule.php",
+    "https://msu.ecampuszone.com/dde/centre/exam/exam_time_table.php",
+    "https://examsmsuniv.com/",
+    "https://www.msuonline.in/Circulars-and-Announcements.php",
+]
 RUN_TIMES = ["08:00", "14:00", "20:00"]       # the 3 daily checks (24-hour clock)
 MAX_DOCS = 30                                  # safety limit of PDFs per run
 # A link is checked if its text/address matches one of these:
-LINK_PATTERNS = [r"(^|[^a-z])b\.?a([^a-z]|$)", r"english", r"(^|[^a-z])ug([^a-z]|$)", r"bba"]
+LINK_PATTERNS = [r"(^|[^a-z])b\.?a([^a-z]|$)", r"english", r"(^|[^a-z])ug([^a-z]|$)", r"bba", r"odl", r"time ?table"]
 SKIP_PATTERN = r"ph\.?d"                       # ignore Ph.D timetables
 # Optional Telegram alerts: set these environment variables (see README)
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
