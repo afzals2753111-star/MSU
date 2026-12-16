@@ -1,0 +1,14 @@
+name: Daily ntfy status
+
+on:
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send daily status
+        run: |
+          curl -H "Title: MSU checker daily status" -d "Still running. Checker is active." https://ntfy.sh/${{ secrets.NTFY_TOPIC }}
