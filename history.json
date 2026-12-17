@@ -1,10 +1,5 @@
 [
   {
-    "time": "08-Dec-2026 09:40",
-    "summary": "No BA/English timetable found yet.",
-    "errors": 1
-  },
-  {
     "time": "08-Dec-2026 15:28",
     "summary": "No BA/English timetable found yet.",
     "errors": 1
@@ -146,6 +141,11 @@
   },
   {
     "time": "17-Dec-2026 03:06",
+    "summary": "4 document(s) mention English; 0 new/changed since last check.",
+    "errors": 2
+  },
+  {
+    "time": "17-Dec-2026 07:46",
     "summary": "4 document(s) mention English; 0 new/changed since last check.",
     "errors": 2
   }
