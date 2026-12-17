@@ -33,3 +33,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh issue create --title "MSU exam update found" --body-file alert.txt
+      - name: Alert me on ntfy
+        if: hashFiles('alert.txt') != ''
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          head -c 1500 alert.txt | curl -H "Title: MSU exam update found" --data-binary @- https://ntfy.sh/$NTFY_TOPIC
