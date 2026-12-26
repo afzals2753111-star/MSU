@@ -4,7 +4,7 @@ name: MSU BA English check
 on:
   schedule:
     # 02:30, 08:30, 14:30 UTC = 08:00, 14:00, 20:00 India time
-    - cron: "30 2,8,14 * * *"
+    - cron: "17 2,8,12 * * *"
   workflow_dispatch:   # lets you press "Run workflow" manually to test
 
 permissions:
@@ -38,4 +38,11 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
-          head -c 1500 alert.txt | curl -H "Title: MSU exam update found" --data-binary @- https://ntfy.sh/$NTFY_TOPIC
+                    head -c 1500 alert.txt | curl -H "Title: MSU exam update found" -H "Priority: urgent" --data-binary @- https://ntfy.sh/$NTFY_TOPIC
+
+      - name: Status on ntfy
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          MSG=$(python -c "import json;print(json.load(open('history.json'))[-1]['summary'])")
+          curl -H "Title: MSU checker" -H "Priority: high" -d "$MSG" https://ntfy.sh/$NTFY_TOPIC
