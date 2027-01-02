@@ -1,10 +1,5 @@
 [
   {
-    "time": "23-Dec-2026 03:10",
-    "summary": "4 document(s) mention English; 0 new/changed since last check.",
-    "errors": 1
-  },
-  {
     "time": "23-Dec-2026 09:12",
     "summary": "4 document(s) mention English; 0 new/changed since last check.",
     "errors": 1
@@ -146,6 +141,11 @@
   },
   {
     "time": "01-Jan-2027 13:11",
+    "summary": "10 document(s) mention English; 0 new/changed since last check.",
+    "errors": 2
+  },
+  {
+    "time": "02-Jan-2027 02:58",
     "summary": "10 document(s) mention English; 0 new/changed since last check.",
     "errors": 2
   }
